@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Crypt</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a1a; color: white; text-align: center; }
+        .box { background: #2d2d2d; margin: 50px auto; padding: 20px; width: 400px; border-radius: 10px; }
+        textarea, select, button { width: 90%; margin: 10px 0; padding: 10px; border-radius: 5px; border: none; }
+        button { background: #007bff; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Text Encryptor</h2>
+        <textarea id="text" placeholder="Type something..."></textarea>
+        <select id="algo">
+            <option value="AES">AES (Strong)</option>
+            <option value="DES">DES (Legacy)</option>
+            <option value="RSA">RSA (Asymmetric)</option>
+        </select>
+        <button onclick="send()">Encrypt</button>
+        <p id="output" style="word-wrap: break-word; font-family: monospace;"></p>
+    </div>
+
+    <script>
+        async function send() {
+            const text = document.getElementById('text').value;
+            const algo = document.getElementById('algo').value;
+            const res = await fetch('/process', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({text, algo})
+            });
+            const data = await res.json();
+            document.getElementById('output').innerText = data.result;
+        }
+    </script>
+</body>
+</html>
